@@ -1,0 +1,227 @@
+/* styles.css - Monochrome Portfolio Theme */
+
+:root {
+  --black: #0b0b0b;
+  --white: #f7f7f7;
+  --gray: #9b9b9b;
+  --accent: #555; /* subtle mid-gray accent */
+  --blend: linear-gradient(135deg, #111, #222, #333);
+  --radius: 12px;
+  --transition: 0.3s ease;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+}
+
+/* Navigation */
+.site-header {
+  background: rgba(10,10,10,0.8);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #222;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+.brand {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+.site-nav a {
+  color: var(--gray);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.site-nav a:hover {
+  color: var(--white);
+}
+
+/* Mobile nav */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+}
+.hamburger {
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  display: block;
+  position: relative;
+}
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  left: 0;
+  transition: var(--transition);
+}
+.hamburger::before { top: -6px; }
+.hamburger::after { top: 6px; }
+
+@media (max-width: 800px) {
+  .menu-toggle { display: block; }
+  .site-nav { display: none; }
+  .site-nav.open { display: block; margin-top: 1rem; }
+}
+
+/* Hero */
+.hero {
+  background: var(--blend);
+  padding: 4rem 1rem;
+}
+.hero-inner {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+.hero-text {
+  max-width: 600px;
+  text-align: center;
+}
+.hero-text h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.lead {
+  color: var(--gray);
+  font-weight: 500;
+}
+.desc {
+  margin: 1rem 0;
+  color: #ccc;
+}
+.btn, .btn-outline {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: var(--transition);
+  font-weight: 600;
+}
+.btn {
+  background: var(--white);
+  color: var(--black);
+}
+.btn:hover { background: #ddd; }
+.btn-outline {
+  border: 1px solid var(--white);
+  color: var(--white);
+}
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Hero blend background box */
+.hero-image {
+  width: 280px;
+  height: 280px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #1a1a1a, #333);
+  box-shadow: 0 0 40px rgba(255,255,255,0.05);
+}
+
+/* Sections */
+.section {
+  padding: 3rem 1rem;
+  max-width: 1100px;
+  margin: auto;
+}
+.section h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+.section p, .section li {
+  color: #dcdcdc;
+}
+
+/* Skills */
+.skill-list {
+  list-style: square;
+  margin-left: 2rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Projects */
+.project-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+.project-card {
+  background: #111;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid #222;
+  transition: var(--transition);
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gray);
+}
+
+/* Interests */
+.interest-list {
+  margin-left: 2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+.contact-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.contact-card a {
+  color: var(--white);
+  text-decoration: underline;
+}
+@media (min-width: 700px) {
+  .contact-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Footer */
+.site-footer {
+  background: #0a0a0a;
+  border-top: 1px solid #222;
+  text-align: center;
+  padding: 1rem 0;
+  color: #aaa;
+}
